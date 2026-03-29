@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Professores</title>
+</head>
+<body>
+
+    <h1>Cadastre um novo Professor</h1>
+
+    <form action="/professor" method="post">
+        <input type="text" name="nome" placeholder="Nome" required/>
+        <input type="text" name="email" placeholder="Email" required/>
+        <input type="text" name="disciplina" placeholder="Disciplina" required/
+        <input type="number" name="idade" placeholder="Idade" required/>
+        <button type="submit">Adicionar Professor</button>
+    </form>
+
+    <h2>Professores Cadastrados</h2>
+
+    <table border="1">
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Disciplina</th>
+            <th>Idade</th>
+        </tr>
+        <tr th:each="p : ${professores}">S
+            <td th:text="${p.nome}"></td>
+            <td th:text="${p.email}"></td>
+            <td th:text="${p.disciplina}"></td>
+            <td th:text="${p.idade}"></td>
+        </tr>
+    </table>
+
+</body>
+</html>
